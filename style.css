@@ -1,0 +1,367 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #faf8f3;
+  color: #202019;
+  font:
+    16px Arial,
+    sans-serif;
+}
+main,
+.wrap {
+  width: min(1200px, 92%);
+  margin: auto;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #dcd9cf;
+  border-radius: 24px;
+  background: white;
+  padding: 11px 17px;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  font-weight: 650;
+  font-size: 15px;
+}
+button:hover {
+  border-color: #d74413;
+  color: #b5360b;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #008997;
+  outline-offset: 2px;
+}
+header {
+  background: #fffdf8;
+  border-bottom: 1px solid #e6e2da;
+}
+.bar,
+nav,
+.filters,
+.row,
+.line,
+.stats,
+.role,
+.step,
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.bar {
+  min-height: 78px;
+}
+.logo,
+nav button,
+.shop {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.logo {
+  font-size: 26px;
+  letter-spacing: -1.5px;
+  gap: 8px;
+}
+.logo span {
+  background: #ff5722;
+  color: white;
+  border-radius: 13px 13px 13px 2px;
+  padding: 4px 10px;
+  font-style: italic;
+}
+nav {
+  margin-left: 35px;
+  gap: 24px;
+}
+nav button[aria-current] {
+  color: #c33808;
+}
+.role {
+  margin-left: auto;
+  color: #655e54;
+  font-size: 13px;
+}
+.dark,
+button[aria-pressed="true"] {
+  background: #202019;
+  color: white;
+}
+.hero {
+  margin: 28px 0 20px;
+  color: white;
+  background:
+    linear-gradient(90deg, #181718 0%, #181718 36%, transparent 68%),
+    url("/img/burger.webp") right 54%/65% auto no-repeat,
+    #181718;
+  border-radius: 26px;
+  padding: 36px 5%;
+}
+.hero small {
+  color: #ffc59b;
+  font-weight: bold;
+  letter-spacing: 2px;
+  font-size: 11px;
+}
+h1,
+h2,
+h3 {
+  letter-spacing: -0.045em;
+}
+h1 {
+  font-size: clamp(32px, 4vw, 52px);
+}
+.hero h1 {
+  font-size: clamp(48px, 6vw, 82px);
+  line-height: 0.96;
+  margin: 21px 0;
+}
+.hero p {
+  color: #eee5d9;
+}
+.orange,
+.add {
+  background: #ff6028;
+  color: #1d1209;
+  border-color: transparent;
+}
+.orange:hover,
+.add:hover {
+  color: black;
+  background: #ff8859;
+}
+.filters {
+  margin: 24px 0 35px;
+}
+.filters input {
+  flex: 1;
+  min-width: 0;
+  padding: 15px 22px;
+}
+.shops,
+.grid,
+.orders {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 18px;
+}
+.orders {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+article {
+  background: white;
+  border-radius: 19px;
+  border: 1px solid #e5e1d9;
+  overflow: hidden;
+  position: relative;
+  overflow-wrap: anywhere;
+}
+article img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.52;
+  object-fit: cover;
+}
+.shop {
+  width: 100%;
+  text-align: left;
+}
+.shop:hover img {
+  filter: brightness(1.08);
+}
+.pad {
+  padding: 17px;
+}
+small,
+p,
+footer {
+  color: #666358;
+  line-height: 1.5;
+}
+h2 {
+  font-size: 29px;
+  margin: 35px 0 17px;
+}
+h3 {
+  font-size: 20px;
+  margin: 4px 0 8px;
+}
+.heart {
+  padding: 5px;
+  width: 38px;
+  height: 38px;
+  font-size: 22px;
+  line-height: 1;
+  vertical-align: middle;
+}
+.shops .heart {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+.row {
+  justify-content: space-between;
+  margin: 12px 0;
+  flex-wrap: wrap;
+}
+.step {
+  gap: 8px;
+}
+.step button {
+  padding: 8px 12px;
+}
+.floating {
+  position: sticky;
+  bottom: 20px;
+  display: block;
+  margin: 20px auto;
+  box-shadow: 0 5px 22px #0003;
+}
+.tag,
+.stats b {
+  background: #f7e8ce;
+  padding: 9px 13px;
+  border-radius: 12px;
+}
+.stats,
+.line {
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+.alert {
+  position: sticky;
+  top: 8px;
+  z-index: 3;
+  background: #ffe0d0;
+  padding: 12px;
+  border-radius: 12px;
+}
+hr {
+  border: 0;
+  border-top: 1px solid #ddd;
+}
+dialog {
+  border: 0;
+  border-radius: 20px;
+  max-width: 94%;
+}
+dialog::backdrop {
+  background: #0008;
+}
+dialog label {
+  display: block;
+  margin: 14px 0;
+}
+dialog input:not([type="checkbox"]),
+dialog select {
+  display: block;
+  width: 100%;
+}
+footer {
+  margin: 54px 0 24px;
+  border-top: 1px solid #ddd;
+  padding-top: 20px;
+  font-size: 13px;
+}
+@media (max-width: 950px) {
+  .shops,
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .hero {
+    background-size: auto, cover;
+    background-position: center, center;
+  }
+  .bar {
+    flex-wrap: wrap;
+    padding: 12px 0;
+  }
+  nav {
+    margin-left: 5px;
+  }
+}
+@media (max-width: 680px) {
+  .shops,
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .orders {
+    grid-template-columns: 1fr;
+  }
+  .role {
+    font-size: 0;
+    gap: 0;
+  }
+  .role select {
+    font-size: 13px;
+    padding: 9px;
+  }
+  .bar {
+    gap: 10px;
+  }
+  .logo {
+    font-size: 21px;
+  }
+  nav {
+    order: 4;
+    width: 100%;
+    padding: 6px 0;
+  }
+  .filters {
+    flex-wrap: wrap;
+  }
+  .filters input {
+    flex-basis: 100%;
+  }
+  .hero {
+    margin-top: 16px;
+    padding: 25px 20px;
+    background:
+      linear-gradient(90deg, #141314ed, #14131488 58%, #14131422),
+      url("/img/burger.webp") 32% center/cover;
+  }
+  .hero p {
+    max-width: 180px;
+  }
+  .hero small {
+    letter-spacing: 1px;
+  }
+  .pad {
+    padding: 12px;
+  }
+  h3 {
+    font-size: 17px;
+  }
+  small {
+    font-size: 12px;
+  }
+  .line input {
+    max-width: 100%;
+  }
+  .dark {
+    padding: 10px;
+  }
+  .stats b {
+    font-size: 13px;
+  }
+}

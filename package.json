@@ -1,0 +1,25 @@
+{
+  "dependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6",
+    "ws": "^8.23.1"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build --outDir web && node bundle.mjs",
+    "test": "node --test tests.mjs",
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  },
+  "name": "foodhunt",
+  "devDependencies": {
+    "esbuild": "^0.25.12"
+  }
+}

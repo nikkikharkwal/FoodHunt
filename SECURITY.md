@@ -1,21 +1,5 @@
-# Security Policy
+# Security
 
-## Supported Versions
+Use synthetic data only. Report security concerns privately to the repository owner. Avoid posting credentials or personal records in issues.
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
-
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
-
-## Reporting a Vulnerability
-
-Use this section to tell people how to report a vulnerability.
-
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+The historical PHP prototype and database dump are retired. Removing the dump from the current branch leaves earlier commits intact. Rotate any real or reused credentials and assess historical records for private information. Handle any necessary history cleanup separately with the repository owner.

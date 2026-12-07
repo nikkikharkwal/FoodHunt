@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: foodhunt
+    runtime: docker
+    healthCheckPath: /
+    envVars:
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DATABASE_URL
+        sync: false
