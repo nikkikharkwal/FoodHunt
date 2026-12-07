@@ -1,63 +1,138 @@
 <div align="center">
 
-# 🍔 FoodHunt
+<img src="docs/foodhunt/ticket.svg" width="100%" alt="FoodHunt — Follow demo order #1001 from checkout to delivery">
 
-**One burger. Four roles. Take an order all the way to delivery.**
+### One burger. Four roles. Somehow you're on every shift.
 
-<img src="public/img/burger.webp" width="220" alt="Stack House burger"> <img src="public/img/pizza.webp" width="220" alt="Dough Club pizza"> <img src="public/img/bowl.webp" width="220" alt="Harvest bowl">
+A full-stack campus delivery simulator built by [Nikhilesh Singh](https://github.com/nikkikharkwal).
 
-React · TypeScript · Node.js · Express · SQLite / PostgreSQL
+**[Run locally](#run-locally)**　·　**[Take the tour](#follow-the-burger)**　·　**[Break checkout](#the-last-burger-test)**　·　**[Read the code](#under-the-hood)**
+
+[![FoodHunt CI](https://github.com/nikkikharkwal/FoodHunt/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/nikkikharkwal/FoodHunt/actions/workflows/check.yml)
+![React](https://img.shields.io/badge/React-191915?logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-191915?logo=typescript)
+![Node.js](https://img.shields.io/badge/Node.js_24-191915?logo=nodedotjs)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-191915?logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-191915?logo=docker)
 
 </div>
 
-## Take the two-minute tour
+![Customer storefront with five campus kitchens, search, vegetarian filters and a shopping bag](docs/foodhunt/customer.webp)
 
-This campus delivery simulator gives each browser its own five kitchens. Switch roles in the header to follow the same order from both sides of the counter.
+You came for a double cheeseburger. Now you're managing stock, running deliveries and checking the day's numbers. Welcome to FoodHunt.
 
-| Role | Try this |
+**Five kitchens · 16 dishes · Four playable roles · ₹0 actually charged**
+
+## Follow the burger
+
+Use **Demo role** in the top right to play every part of the same order. Each browser gets a separate 24-hour demo. Stick to sample details. Nobody is coming to the library with fries.
+
+### 01　🍔　Customer · The craving
+
+Open **Stack House**, add the **Double cheese stack** to your bag, choose **Library** and place the ₹249 demo order. Remember that price. We'll see it again.
+
+### 02　🍳　Restaurant · You're on the grill
+
+Switch to **Restaurant**, select **Stack House** and check the remaining portions. Accept the order, then mark it ready for pickup. You can also add dishes, change prices and update stock.
+
+[![Stack House restaurant dashboard with the menu and stock controls](docs/foodhunt/restaurant.webp)](docs/foodhunt/restaurant.webp)
+
+### 03　🛵　Courier · The side quest
+
+The queue starts empty. Mark an order ready in the kitchen and it appears here. Claim it, pick it up and mark it delivered.
+
+[![Courier dashboard before the first pickup is ready](docs/foodhunt/courier.webp)](docs/foodhunt/courier.webp)
+
+### 04　📊　Admin · Show me the receipt
+
+There's the **₹249**. The admin dashboard counts one delivery and shows its value. Pause Stack House, switch back to Customer and see what happens when you try to order again.
+
+[![Admin dashboard showing one order, one delivery and ₹249 in delivered value](docs/foodhunt/admin.webp)](docs/foodhunt/admin.webp)
+
+**Post-credits scene**　Reopen the kitchen, go to **Customer → Orders**, leave a review and hit **Order again**.
+
+## The last burger test
+
+Two tabs. One portion left. Both hit checkout.
+
+The server reads the session version, validates the bag and writes the order and stock together. The database accepts the update only if that version still matches. Once the first checkout succeeds, the second has to refresh.
+
+| What if… | What FoodHunt does |
 | --- | --- |
-| Customer | Order a double cheese stack from Stack House and choose the library drop-off. |
-| Restaurant | Select Stack House, accept the order and mark it ready. Check how many burgers remain. |
-| Courier | Claim the delivery, pick it up and mark it delivered. |
-| Admin | Check delivered value and pause a kitchen. |
-| Customer | Open Orders, review your meal or order it again. |
+| The browser retries the same checkout | Recognises the checkout key and keeps one order. |
+| Someone edits the price in the request | Checks it against the kitchen menu and rejects the mismatch. |
+| A customer cancels or a kitchen rejects a pending order | Restores the reserved portions once. |
+| The kitchen raises prices after lunch | Keeps the original price on past orders. |
+| A courier tries to skip straight to delivered | Checks the current role and order status before allowing the change. |
 
-Everything is simulated. No payment, real address or dispatch is involved. Roles are selectable within each visitor's sandbox. Sessions expire after 24 hours. Don't enter personal details.
+[Read the tests ↗](tests.mjs) · [Inspect the order rules ↗](domain.mjs)
 
 ## Run locally
 
-Use Node 24. From the repository root run the following commands.
+Install **Node.js 24** and Git. SQLite works out of the box.
 
-```sh
+```bash
+git clone https://github.com/nikkikharkwal/FoodHunt.git
+cd FoodHunt
 npm ci
 npm test
 npm run build
 npm start
 ```
 
-Open [localhost:3000](http://localhost:3000). Rebuild after editing the frontend.
+Open **[localhost:3000](http://localhost:3000)**. If you already cloned the repo, run the npm commands inside your existing FoodHunt folder. Rebuild after frontend changes.
 
-## What happens if two tabs order the last burger?
+<details>
+<summary><b>🐳 Run with Docker</b></summary>
 
-The server checks price, stock, kitchen ownership and order status. It updates the order and stock together using a version check on one database row per demo. Only one competing write can succeed. A checkout key prevents a retried order from charging inventory twice. Cancelling or rejecting a pending order returns the stock. Historical orders retain their original prices.
+```bash
+docker build -t foodhunt .
+docker run --rm -p 3000:3000 -v foodhunt-data:/data foodhunt
+```
 
-The [tests](tests.mjs) cover conflicting requests, invalid transitions, isolation, pricing and retries. The [domain logic](domain.mjs) is shared across both server adapters. The Express server sends WebSocket refresh notifications and rate-limits API requests. Polling keeps views updated when a socket is unavailable. The separate Worker adapter uses D1 and polling.
+The named volume keeps the SQLite database across container restarts. Demo sessions still expire after 24 hours.
 
-## Hosting
+</details>
 
-The app needs a server. GitHub Pages alone cannot run the API.
+<details>
+<summary><b>🐘 Use PostgreSQL or run the database tests</b></summary>
 
-- **Docker** — Run `docker build -t foodhunt .` and `docker run --rm -p 3000:3000 -v foodhunt-data:/data foodhunt`.
-- **PostgreSQL** — Set DATABASE_URL to a dedicated database connection string in the host environment. The server creates the demos table at startup. Without this variable, it uses SQLite.
-- **Render** — Import render.yaml as a Blueprint, supply DATABASE_URL and review the hosting plan before deploying. TRUST_PROXY=1 assumes one trusted reverse proxy that sets forwarding headers. Verify that assumption on your host. Add the deployed URL to the repository About panel.
-- **CI** — GitHub Actions tests SQLite and PostgreSQL and builds the app. The workflow does not publish it.
+Set <code>DATABASE_URL</code> in your environment before starting the server. Use a dedicated database. The server creates its demo table on startup.
 
-## Scope and history
+For PostgreSQL integration tests, set <code>TEST_DATABASE_URL</code> to a separate disposable test database and run <code>npm test</code>. Keep connection strings out of Git.
 
-FoodHunt began as a PHP/MySQL project in 2022. This edition replaces the old web root and sample database. The earlier code remains in Git history. Never deploy that database or reuse any credentials it contained.
+The [CI workflow](.github/workflows/check.yml) runs the suite with SQLite and PostgreSQL, then builds the app.
 
-The demo shares one role across tabs in a browser. It caps each session at 100 orders and 100 menu items. Expired records are cleaned up when a new session starts. A real marketplace would need verified accounts, independent role grants, shared inventory across customers, payment reconciliation and operational monitoring.
+</details>
 
-Food photography comes from the original FoodHunt project and Unsplash. Images illustrate sample dishes. See [credits](CREDITS.md).
+## Under the hood
 
-Built by [Nikhilesh Singh](https://github.com/nikkikharkwal).
+| Part | Implementation |
+| --- | --- |
+| [Storefront and dashboards](main.tsx) | React, TypeScript and Vite. One role selector lets you follow an order through all four views. |
+| [API and updates](server.mjs) | Express checks requests and rate-limits the API. WebSockets tell connected tabs to refresh. Polling catches missed updates. |
+| [Order rules](domain.mjs) | Server-side pricing, stock checks, checkout deduplication and allowed status changes. |
+| [Worker adapter](worker.mjs) | An alternative runtime that uses D1 and polling with the same order rules. |
+
+**The design trade-off**　Each demo stores its state in one versioned database row. That keeps a checkout atomic and makes the project easy to run. Two unrelated edits in the same session can conflict, and different visitors have independent inventories. Roles are selectable demo views. A production marketplace would need separate identities, permissions, shared stock and a payment provider.
+
+<details>
+<summary><b>📼 The 2022 origin story</b></summary>
+
+FoodHunt started as a PHP and MySQL project about cutting campus food queues. The rebuild kept the original idea and added a question worth testing. What happens when two people want the last burger?
+
+The original prototype remains in Git history. Use the current version for demonstrations. Keep historical account data out of deployments and rotate any real credentials that appeared in earlier commits.
+
+[Photo credits](CREDITS.md) · [Security notes](SECURITY.md)
+
+</details>
+
+---
+
+<div align="center">
+
+**Order #1001 delivered. You can clock out now.**
+
+[More projects by Nikhilesh Singh ↗](https://github.com/nikkikharkwal?tab=repositories)
+
+</div>
